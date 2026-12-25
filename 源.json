@@ -497,6 +497,244 @@
           "channelFormatId": "index-grouped",
           "selectorChannelFormatFlattened": {
             "selectChannelNames": "div[class*='anthology-tab'] a",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",idates": "",
+            "selectCandidateChannel": "",
+            "selectVideoUrl": "$.result.durl[0].url",
+            "fallbackToFirstCandidate": false,
+            "referer": "https://www.bilibili.com/",
+            "videoHeaders": ""
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "1anime",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "第一动漫 1anime",
+        "description": "1anime.me · 正常番与里番混排；AF 线直连 m3u8 可用，第一动漫线 mp4 常 SSL 失败",
+        "iconUrl": "https://1anime.me/favicon.ico",
+        "tier": 2,
+        "channelTiers": {
+          "AF": 0,
+          "第一动漫": 2
+        },
+        "searchConfig": {
+          "searchUrl": "https://1anime.me/vodsearch/-------------.html?wd={keyword}",
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "subjectFormatId": "a",
+          "selectorSubjectFormatA": {
+            "selectLists": ".video-info-header h3 a[href^='/voddetail/']"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": ".module-tab-content .module-tab-item",
+            "matchChannelName": "^(?<ch>AF|第一动漫)(?:\\s*\\d+)?$",
+            "selectEpisodeLists": ".module-player-list .module-blocklist.scroll-box",
+            "selectEpisodesFromList": "a[href^='/vodplay/']",
+            "matchEpisodeSortFromName": "第\\s*(?<ep>\\d+)\\s*[集话]"
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://1anime.me/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yhdmya",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "风车动漫 yhdmya",
+        "description": "yhdmya.com · WJ线路直连 m3u8；搜索结果较全，综艺/动漫混排",
+        "iconUrl": "https://www.yhdmya.com/favicon.ico",
+        "tier": 2,
+        "channelTiers": {
+          "WJ线路": 0
+        },
+        "searchConfig": {
+          "searchUrl": "https://www.yhdmya.com/search/-------------.html?wd={keyword}",
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "subjectFormatId": "a",
+          "selectorSubjectFormatA": {
+            "selectLists": "h4.title a[href^='/video/']"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "ul.nav.nav-tabs li a",
+            "matchChannelName": "^(?<ch>WJ线路)$",
+            "selectEpisodeLists": "div.tab-content .tab-pane",
+            "selectEpisodesFromList": "ul.myui-content__list a[href^='/play/']",
+            "matchEpisodeSortFromName": "第\\s*(?<ep>\\d+)\\s*[集话]"
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.yhdmya.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-age-01",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "AGE",
+        "description": "AGE（Kazumi-Plus-Rules 转换，源站 https://www.agedm.io）",
+        "iconUrl": "https://www.agedm.io/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.agedm.io/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div[class*='cata_video_item'] h5 > a",
+            "selectLinks": "div[class*='cata_video_item'] h5 > a"
+          },
+          "searchUrl": "https://www.agedm.io/search?query={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "button[data-bs-target*='playlist-source']",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class*='tab-pane']",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-akianime-02",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "Akianime",
+        "description": "Akianime（Kazumi-Plus-Rules 转换，源站 https://www.akianime.cc）",
+        "iconUrl": "https://www.akianime.cc/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.akianime.cc/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div[class*='search-list'] h3",
+            "selectLinks": "div[class*='search-list'] .detail-info > a"
+          },
+          "searchUrl": "https://www.akianime.cc/bgmsearch/-------------.html?wd={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div[class*='anthology-tab'] a",
             "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",tion": "1080P",
           "defaultSubtitleLanguage": "CHS",
           "onlySupportsPlayers": [],
