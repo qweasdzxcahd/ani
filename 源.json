@@ -1,0 +1,2446 @@
+{
+  "schemaVersion": 2,
+  "name": "Animeko 番剧源合集（41 源）",
+  "description": "米粒米粒 / MX动漫 / 动漫巴士 / 哔哩哔哩番剧 / 第一动漫 / 风车动漫 + Kazumi-Plus-Rules 转换源（已去重；4 条 delimited、2 条 protobuf、2 条无播放路径规则未纳入）",
+  "websiteUrl": "https://milimili.moe",
+  "iconUrl": "https://milimili.moe/favicon.ico",
+  "mediaSources": [
+    {
+      "factoryId": "json-api",
+      "version": 1,
+      "arguments": {
+        "name": "米粒米粒 MiliMili",
+        "description": "MiliMili（milimili.moe）在线动漫 · 需登录 Cookie，Cookie 过期后重新登录",
+        "iconUrl": "https://milimili.moe/favicon.ico",
+        "searchConfig": {
+          "baseUrl": "https://milimili.moe",
+          "headers": "Cookie: milimili_session=scxTgnRruIxNYtiJi-BvHQoFe9sQeN6tzBenn9Epo14; milimili_device=E3HEGBN-WivURKKsWBoeHyp9AZ0kGXW0W1l2AiP6yCw",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 1000,
+          "searchCacheTtl": 7200000,
+          "search": {
+            "request": {
+              "url": "/milimili.platform.v1.PlatformService/SearchVideos",
+              "method": "POST",
+              "headers": "Connect-Protocol-Version: 1",
+              "body": "{\"query\":\"{keyword}\",\"limit\":{pageSize},\"contentType\":\"pgc\"}"
+            },
+            "pageSize": 20,
+            "selectItems": "$.videos[*]",
+            "selectName": "$.title",
+            "selectId": "$.shortId",
+            "selectAliases": "$.bangumiMetadata.aliases",
+            "subjectUrlTemplate": "https://milimili.moe/bangumi/{id}"
+          },
+          "subject": {
+            "request": {
+              "url": "/milimili.platform.v1.PlatformService/GetBangumi",
+              "method": "POST",
+              "headers": "Connect-Protocol-Version: 1",
+              "body": "{\"shortId\":\"{id}\"}"
+            },
+            "episodes": {
+              "selectEpisodes": "$.episodes[*]",
+              "selectName": "$.title",
+              "selectId": "$.ep",
+              "selectSort": "$.episodeLabel",
+              "selectType": "",
+              "typeMapping": "",
+              "matchEpisodeSortFromName": "第\\s*(?<ep>.+)\\s*[话集]",
+              "nameTemplate": "{sort} {name}",
+              "episodeUrlTemplate": "https://milimili.moe/watch?ep={id}",
+              "selectVideoUrl": ""
+            },
+            "channelFormatId": "no-channel"
+          },
+          "play": {
+            "request": {
+              "url": "/milimili.platform.v1.PlatformService/GetEpisode",
+              "method": "POST",
+              "headers": "Connect-Protocol-Version: 1",
+              "body": "{\"ep\":\"{id}\"}"
+            },
+            "selectCandidates": "",
+            "selectCandidateChannel": "",
+            "selectVideoUrl": "$.episode.mediaUrl",
+            "fallbackToFirstCandidate": true,
+            "referer": "https://milimili.moe/",
+            "videoHeaders": ""
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        },
+        "tier": 0,
+        "channelTiers": {}
+      },
+      "id": "milimili"
+    },
+    {
+      "id": "mxdm-dcc3",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "MX动漫",
+        "description": "MX动漫（dcc3.com）在线动漫 · 高清/ikun/非凡三线路，量子线路已过滤；部分线路可能间歇 502",
+        "iconUrl": "https://www.dcc3.com/favicon.ico",
+        "tier": 0,
+        "channelTiers": {
+          "高清": 0,
+          "ikun": 2,
+          "非凡": 2
+        },
+        "searchConfig": {
+          "searchUrl": "https://www.dcc3.com/search/?wd={keyword}",
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "subjectFormatId": "a",
+          "selectorSubjectFormatA": {
+            "selectLists": ".search ul li h3 a"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": ".playlist .tabs a",
+            "matchChannelName": "^(?<ch>高清|ikun|非凡)$",
+            "selectEpisodeLists": ".playlist .row",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第\\s*(?<ep>\\d+)"
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.dcc3.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dmbus",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "动漫巴士",
+        "description": "动漫巴士（dmbus.cc）· 播放页为 hhplayer 嵌套 iframe，已在配置里启用嵌套匹配，需在 App 播放器内验证",
+        "iconUrl": "https://dmbus.cc/favicon.ico",
+        "tier": 2,
+        "channelTiers": {
+          "线路1": 0,
+          "线路2": 2
+        },
+        "searchConfig": {
+          "searchUrl": "https://dmbus.cc/s----------.html?wd={keyword}",
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "subjectFormatId": "a",
+          "selectorSubjectFormatA": {
+            "selectLists": ".item a.title"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "ul.tab_control.play_from li",
+            "matchChannelName": "^(?<ch>.+)$",
+            "selectEpisodeLists": "#play_list ul.play_list",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "^\\s*(?<ep>\\d+)\\s*$"
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": true,
+            "matchNestedUrl": "^https?://[A-Za-z0-9.-]*hhplayer\\.com/\\?url=",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://hhjx.hhplayer.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "bilibili-pgc",
+      "factoryId": "json-api",
+      "version": 1,
+      "arguments": {
+        "name": "哔哩哔哩番剧",
+        "description": "哔哩哔哩正版番剧 · 免登录可播免费集（360P mp4），会员集/1080P 需在 headers 加自己的 Cookie；搜索显示原题名以避免高亮标签，搜索接口偶发 412",
+        "iconUrl": "https://www.bilibili.com/favicon.ico",
+        "tier": 2,
+        "channelTiers": {},
+        "searchConfig": {
+          "baseUrl": "https://api.bilibili.com",
+          "headers": "Referer: https://www.bilibili.com/",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2500,
+          "searchCacheTtl": 7200000,
+          "search": {
+            "request": {
+              "url": "https://api.bilibili.com/x/web-interface/search/type?search_type=media_bangumi&keyword={keyword}&page={page}&page_size={pageSize}",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "pageSize": 20,
+            "selectItems": "$.data.result[*]",
+            "selectName": "$.org_title",
+            "selectId": "$.season_id",
+            "selectAliases": "",
+            "subjectUrlTemplate": "https://www.bilibili.com/bangumi/play/ss{id}"
+          },
+          "subject": {
+            "request": {
+              "url": "https://api.bilibili.com/pgc/view/web/season?season_id={id}",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "channelFormatId": "no-channel",
+            "episodes": {
+              "selectEpisodes": "$.result.episodes[*]",
+              "selectName": "$.long_title",
+              "selectId": "$.ep_id",
+              "selectSort": "$.title",
+              "selectType": "",
+              "typeMapping": "",
+              "matchEpisodeSortFromName": "",
+              "nameTemplate": "{name}",
+              "episodeUrlTemplate": "https://www.bilibili.com/bangumi/play/ep{id}",
+              "selectVideoUrl": ""
+            }
+          },
+          "play": {
+            "request": {
+              "url": "https://api.bilibili.com/pgc/player/web/playurl?ep_id={id}&fnval=0&qn=80&fourk=1",
+              "method": "GET",
+              "headers": "Referer: https://www.bilibili.com/",
+              "body": ""
+            },
+            "selectCandidates": "",
+            "selectCandidateChannel": "",
+            "selectVideoUrl": "$.result.durl[0].url",
+            "fallbackToFirstCandidate": false,
+            "referer": "https://www.bilibili.com/",
+            "videoHeaders": ""
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "1anime",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "第一动漫 1anime",
+        "description": "1anime.me · 正常番与里番混排；AF 线直连 m3u8 可用，第一动漫线 mp4 常 SSL 失败",
+        "iconUrl": "https://1anime.me/favicon.ico",
+        "tier": 2,
+        "channelTiers": {
+          "AF": 0,
+          "第一动漫": 2
+        },
+        "searchConfig": {
+          "searchUrl": "https://1anime.me/vodsearch/-------------.html?wd={keyword}",
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "subjectFormatId": "a",
+          "selectorSubjectFormatA": {
+            "selectLists": ".video-info-header h3 a[href^='/voddetail/']"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": ".module-tab-content .module-tab-item",
+            "matchChannelName": "^(?<ch>AF|第一动漫)(?:\\s*\\d+)?$",
+            "selectEpisodeLists": ".module-player-list .module-blocklist.scroll-box",
+            "selectEpisodesFromList": "a[href^='/vodplay/']",
+            "matchEpisodeSortFromName": "第\\s*(?<ep>\\d+)\\s*[集话]"
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://1anime.me/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yhdmya",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "风车动漫 yhdmya",
+        "description": "yhdmya.com · WJ线路直连 m3u8；搜索结果较全，综艺/动漫混排",
+        "iconUrl": "https://www.yhdmya.com/favicon.ico",
+        "tier": 2,
+        "channelTiers": {
+          "WJ线路": 0
+        },
+        "searchConfig": {
+          "searchUrl": "https://www.yhdmya.com/search/-------------.html?wd={keyword}",
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "subjectFormatId": "a",
+          "selectorSubjectFormatA": {
+            "selectLists": "h4.title a[href^='/video/']"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "ul.nav.nav-tabs li a",
+            "matchChannelName": "^(?<ch>WJ线路)$",
+            "selectEpisodeLists": "div.tab-content .tab-pane",
+            "selectEpisodesFromList": "ul.myui-content__list a[href^='/play/']",
+            "matchEpisodeSortFromName": "第\\s*(?<ep>\\d+)\\s*[集话]"
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.yhdmya.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-age-01",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "AGE",
+        "description": "AGE（Kazumi-Plus-Rules 转换，源站 https://www.agedm.io）",
+        "iconUrl": "https://www.agedm.io/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.agedm.io/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div[class*='cata_video_item'] h5 > a",
+            "selectLinks": "div[class*='cata_video_item'] h5 > a"
+          },
+          "searchUrl": "https://www.agedm.io/search?query={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "button[data-bs-target*='playlist-source']",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class*='tab-pane']",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-akianime-02",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "Akianime",
+        "description": "Akianime（Kazumi-Plus-Rules 转换，源站 https://www.akianime.cc）",
+        "iconUrl": "https://www.akianime.cc/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.akianime.cc/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div[class*='search-list'] h3",
+            "selectLinks": "div[class*='search-list'] .detail-info > a"
+          },
+          "searchUrl": "https://www.akianime.cc/bgmsearch/-------------.html?wd={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div[class*='anthology-tab'] a",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "ul[class*='anthology-list-play']",
+            "selectEpisodesFromList": "li > a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-anime1-03",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "Anime1",
+        "description": "Anime1（Kazumi-Plus-Rules 转换，源站 https://anime1.cc）",
+        "iconUrl": "https://anime1.cc/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://anime1.cc/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": ".table-item > a div.title",
+            "selectLinks": ".table-item > a"
+          },
+          "searchUrl": "https://anime1.cc/search?q={keyword}",
+          "channelFormatId": "no-channel",
+          "selectorChannelFormatNoChannel": {
+            "selectEpisodes": "main ul > li > a:nth-of-type(2)",
+            "selectEpisodeLinks": "",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-animoe-04",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "Animoe",
+        "description": "Animoe（Kazumi-Plus-Rules 转换，源站 https://animoe.org）",
+        "iconUrl": "https://animoe.org/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://animoe.org/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://animoe.org/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://animoe.org/info/{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "#y-playList span",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": ".tab-list",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-aniwatch-05",
+      "factoryId": "json-api",
+      "version": 1,
+      "arguments": {
+        "name": "AniWatch",
+        "description": "AniWatch（Kazumi-Plus-Rules 转换，源站 https://www.aniwatch.top）",
+        "iconUrl": "https://www.aniwatch.top/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "baseUrl": "https://www.aniwatch.top",
+          "headers": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "search": {
+            "request": {
+              "url": "https://www.aniwatch.top/api/animes?q={keyword}&page=1&limit=20",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "pageSize": 20,
+            "selectItems": "$.data.list[*]",
+            "selectName": "$.title",
+            "selectId": "$.id",
+            "selectAliases": "",
+            "subjectUrlTemplate": "{id}"
+          },
+          "subject": {
+            "request": {
+              "url": "https://www.aniwatch.top/api/animes/{id}/episodes",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "channelFormatId": "no-channel",
+            "episodes": {
+              "selectEpisodes": "$.data[*]",
+              "selectName": "$.title",
+              "selectId": "$.id",
+              "selectSort": "",
+              "selectType": "",
+              "typeMapping": "",
+              "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)",
+              "nameTemplate": "{sort} {name}",
+              "episodeUrlTemplate": "https://www.aniwatch.top/api/episodes/{id}",
+              "selectVideoUrl": ""
+            }
+          },
+          "play": {
+            "request": {
+              "url": "https://www.aniwatch.top/api/episodes/{id}",
+              "method": "GET",
+              "headers": "Cookie: b=b1\nReferer: https://www.aniwatch.top/",
+              "body": ""
+            },
+            "selectCandidates": "",
+            "selectCandidateChannel": "",
+            "selectVideoUrl": "$.data.video_url",
+            "fallbackToFirstCandidate": true,
+            "referer": "https://www.aniwatch.top/",
+            "videoHeaders": ""
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-bilfun-06",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "BILFUN",
+        "description": "BILFUN（Kazumi-Plus-Rules 转换，源站 https://bilfun.cc）",
+        "iconUrl": "https://bilfun.cc/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://bilfun.cc/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "ul#searchList > li h4 > a",
+            "selectLinks": "ul#searchList > li h4 > a"
+          },
+          "searchUrl": "https://bilfun.cc/search.php?searchword={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "a[href^='#playlist']",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "ul.sort-list",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-hanime1-08",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "Hanime1",
+        "description": "Hanime1（Kazumi-Plus-Rules 转换，源站 https://hanime1.me）",
+        "iconUrl": "https://hanime1.me/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "okhttp/4.9.0",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://hanime1.me/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "a[href*='/watch'] div[class*='videos-title']",
+            "selectLinks": "a[href*='/watch']"
+          },
+          "searchUrl": "https://hanime1.me/search?query={keyword}&page=1&genre=%E8%A3%8F%E7%95%AA",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div[class*='desktop-playlist-flex'] div#playlist-top-block a[href*='playlist?list=']",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class*='desktop-playlist-flex'] div#playlist-scroll",
+            "selectEpisodesFromList": "h4 > a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-kanav-09",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "KanAV",
+        "description": "KanAV（Kazumi-Plus-Rules 转换，源站 https://kanav.ad）",
+        "iconUrl": "https://kanav.ad/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://kanav.ad/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://kanav.ad/index.php/ajax/suggest?mid=1&wd={keyword}&limit=10",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://kanav.ad/index.php/vod/play/id/{value}/sid/1/nid/1.html"
+          },
+          "channelFormatId": "no-channel",
+          "selectorChannelFormatNoChannel": {
+            "selectEpisodes": "div.hr-vod ~ div a",
+            "selectEpisodeLinks": "",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-mifun-10",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "MiFun",
+        "description": "MiFun（Kazumi-Plus-Rules 转换，源站 https://ios.mifun.org）",
+        "iconUrl": "https://ios.mifun.org/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://ios.mifun.org/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://ios.mifun.org/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://ios.mifun.org/voddetail/{value}/"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "a.hl-tabs-btn",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "ul#hl-plays-list",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-mikan-12",
+      "factoryId": "json-api",
+      "version": 1,
+      "arguments": {
+        "name": "MIKAN",
+        "description": "MIKAN（Kazumi-Plus-Rules 转换，源站 https://www.mgnacg.com）",
+        "iconUrl": "https://www.mgnacg.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "baseUrl": "https://www.mgnacg.com",
+          "headers": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "search": {
+            "request": {
+              "url": "https://www.mgnacg.com/api/v1/anime?q={keyword}",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "pageSize": 20,
+            "selectItems": "$.items[*]",
+            "selectName": "$.title",
+            "selectId": "$.id",
+            "selectAliases": "",
+            "subjectUrlTemplate": "{id}"
+          },
+          "subject": {
+            "request": {
+              "url": "https://www.mgnacg.com/api/v1/anime/{id}",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "channelFormatId": "no-channel",
+            "episodes": {
+              "selectEpisodes": "$.episodes[*]",
+              "selectName": "$.title",
+              "selectId": "$.ep_no",
+              "selectSort": "$.ep_no",
+              "selectType": "",
+              "typeMapping": "",
+              "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)",
+              "nameTemplate": "{sort} {name}",
+              "episodeUrlTemplate": "https://www.mgnacg.com/api/v1/anime/{subjectId}/play/{id}",
+              "selectVideoUrl": ""
+            }
+          },
+          "play": {
+            "request": {
+              "url": "https://www.mgnacg.com/api/v1/anime/{subjectId}/play/{id}",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "selectCandidates": "",
+            "selectCandidateChannel": "",
+            "selectVideoUrl": "$.default_url",
+            "fallbackToFirstCandidate": true,
+            "referer": "https://www.mgnacg.com/",
+            "videoHeaders": ""
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-mutefun-14",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "MuteFun",
+        "description": "MuteFun（Kazumi-Plus-Rules 转换，源站 https://www.mutedm.com）",
+        "iconUrl": "https://www.mutedm.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.mutedm.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "a.video-card span.video-card-title",
+            "selectLinks": "a.video-card"
+          },
+          "searchUrl": "https://www.mutedm.com/search?q={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "h3.episode-source-title",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div.episode-panel",
+            "selectEpisodesFromList": "div.episode-list > a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-neosekai-16",
+      "factoryId": "json-api",
+      "version": 1,
+      "arguments": {
+        "name": "NeoSekai",
+        "description": "NeoSekai（Kazumi-Plus-Rules 转换，源站 https://neosek.ai）",
+        "iconUrl": "https://neosek.ai/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "baseUrl": "https://neosek.ai",
+          "headers": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "search": {
+            "request": {
+              "url": "https://api.neosek.ai/api/v1/search?q={keyword}&content_type=anime&limit=100",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "pageSize": 20,
+            "selectItems": "$.data.items[*]",
+            "selectName": "$.title",
+            "selectId": "$.id",
+            "selectAliases": "",
+            "subjectUrlTemplate": "{id}"
+          },
+          "subject": {
+            "request": {
+              "url": "https://api.neosek.ai/api/v1/works/{id}/units",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "channelFormatId": "no-channel",
+            "episodes": {
+              "selectEpisodes": "$.data.items[*]",
+              "selectName": "$.title",
+              "selectId": "$.id",
+              "selectSort": "",
+              "selectType": "",
+              "typeMapping": "",
+              "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)",
+              "nameTemplate": "{sort} {name}",
+              "episodeUrlTemplate": "https://api.neosek.ai/api/v1/units/{id}/items",
+              "selectVideoUrl": ""
+            }
+          },
+          "play": {
+            "request": {
+              "url": "https://api.neosek.ai/api/v1/units/{id}/items",
+              "method": "GET",
+              "headers": "",
+              "body": ""
+            },
+            "selectCandidates": "",
+            "selectCandidateChannel": "",
+            "selectVideoUrl": "$.data.items[0].video.hls.url",
+            "fallbackToFirstCandidate": true,
+            "referer": "https://neosek.ai/",
+            "videoHeaders": ""
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-omofuna-18",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "omofuna",
+        "description": "omofuna（Kazumi-Plus-Rules 转换，源站 https://www.omofuna.com）",
+        "iconUrl": "https://www.omofuna.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; 23127PN0CC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.omofuna.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "h4[class*='title'] a",
+            "selectLinks": "h4[class*='title'] a"
+          },
+          "searchUrl": "https://www.omofuna.com/search/{keyword}-------------.html",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "ul[class*='channel-tab'] a",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class*='tab-pane']",
+            "selectEpisodesFromList": "a[href^='/anime/']",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-omofuni-19",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "omofuni",
+        "description": "omofuni（Kazumi-Plus-Rules 转换，源站 https://omofun.in）",
+        "iconUrl": "https://omofun.in/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://omofun.in/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div[class*='module-card-item module-item'] div[class*='module-card-item-title'] > a",
+            "selectLinks": "div[class*='module-card-item module-item'] a[class*='module-card-item-poster']"
+          },
+          "searchUrl": "https://omofun.in/vod/search.html?wd={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "span[class*='module-tab-value']",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class*='module-play-list-content']",
+            "selectEpisodesFromList": "a[class*='module-play-list-link']",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-20",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "七色番",
+        "description": "七色番（Kazumi-Plus-Rules 转换，源站 https://www.7sefun.top）",
+        "iconUrl": "https://www.7sefun.top/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.7sefun.top/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.7sefun.top/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://www.7sefun.top/voddetail/{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "span[class*='chat-stream-bfq']",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class*='vod-play-list-container']",
+            "selectEpisodesFromList": "a[href*='vodplay']",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-21",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "兄弟影视",
+        "description": "兄弟影视（Kazumi-Plus-Rules 转换，源站 https://www.brovod.com）",
+        "iconUrl": "https://www.brovod.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.brovod.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div.public-list-box div.thumb-txt > a",
+            "selectLinks": "div.public-list-box div.thumb-txt > a"
+          },
+          "searchUrl": "https://www.brovod.com/ss/-------------/?wd={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div.anthology-tab a",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "ul.anthology-list-play",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-miku-22",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "动漫MIKU",
+        "description": "动漫MIKU（Kazumi-Plus-Rules 转换，源站 https://www.dmmiku.com）",
+        "iconUrl": "https://www.dmmiku.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.dmmiku.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div[class='pannel search_box clearfix'] li.searchlist_item h4 > a",
+            "selectLinks": "div[class='pannel search_box clearfix'] li.searchlist_item h4 > a"
+          },
+          "searchUrl": "https://www.dmmiku.com/index.php/vod/search.html?wd={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div#NumTab > a",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div#playlistbox > ul",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-23",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "动漫共和国",
+        "description": "动漫共和国（Kazumi-Plus-Rules 转换，源站 https://www.dmghg1.com）",
+        "iconUrl": "https://www.dmghg1.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.dmghg1.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div.module-card-item-title > a",
+            "selectLinks": "div.module-card-item-title > a"
+          },
+          "searchUrl": "https://www.dmghg1.com/index.php/vod/search.html?wd={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div.tab-item > span",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div.module-play-list",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-25",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "吥哩吥哩",
+        "description": "吥哩吥哩（Kazumi-Plus-Rules 转换，源站 https://www.blbl.tv）",
+        "iconUrl": "https://www.blbl.tv/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.blbl.tv/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div.module-card-item div.module-card-item-title > a",
+            "selectLinks": "div.module-card-item div.module-card-item-title > a"
+          },
+          "searchUrl": "https://www.blbl.tv/index.php/vod/search.html?wd={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div.tab-item > span",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div.module-play-list",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-26",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "哔咪动漫",
+        "description": "哔咪动漫（Kazumi-Plus-Rules 转换，源站 https://www.bimiacg14.net）",
+        "iconUrl": "https://www.bimiacg14.net/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.bimiacg14.net/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.bimiacg14.net/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://www.bimiacg14.net/bangumi/bi/{value}/"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "[role='tab']",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "[role='tabpanel']",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-27",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "喵次元",
+        "description": "喵次元（Kazumi-Plus-Rules 转换，源站 https://www.miaocy.cc）",
+        "iconUrl": "https://www.miaocy.cc/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.miaocy.cc/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "a.video-card > b",
+            "selectLinks": "a.video-card"
+          },
+          "searchUrl": "https://www.miaocy.cc/index.php/vod/search.html?wd={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "#sourceRow > a",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": ".ep-grid",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-28",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "嘀哩嘀哩",
+        "description": "嘀哩嘀哩（Kazumi-Plus-Rules 转换，源站 https://dilidili.io）",
+        "iconUrl": "https://dilidili.io/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://dilidili.io/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div#mydiv dl h3 > a",
+            "selectLinks": "div#mydiv dl h3 > a"
+          },
+          "searchUrl": "https://dilidili.io/search?q={keyword}",
+          "channelFormatId": "no-channel",
+          "selectorChannelFormatNoChannel": {
+            "selectEpisodes": "ul.clear li > a",
+            "selectEpisodeLinks": "",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-29",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "囧次元",
+        "description": "囧次元（Kazumi-Plus-Rules 转换，源站 https://www.jcydm1.com）",
+        "iconUrl": "https://www.jcydm1.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.jcydm1.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.jcydm1.com/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://www.jcydm1.com/index.php/vod/detail/id/{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div.tab-item > span",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div.module-play-list",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-30",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "大千视界",
+        "description": "大千视界（Kazumi-Plus-Rules 转换，源站 https://www.sbdl.cc）",
+        "iconUrl": "https://www.sbdl.cc/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.sbdl.cc/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.sbdl.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://www.sbdl.cc/index.php/vod/detail/id/{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "li[class*='player_name'] > a",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class*='lists-box']",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-32",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "影视森林",
+        "description": "影视森林（Kazumi-Plus-Rules 转换，源站 https://www.hc34567.com）",
+        "iconUrl": "https://www.hc34567.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.hc34567.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.hc34567.com/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://www.hc34567.com/hcvoddetail/{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "ul[class='nav nav-tabs active'] > li > a",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class='tab-content myui-panel_bd'] ul",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-33",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "月之祠",
+        "description": "月之祠（Kazumi-Plus-Rules 转换，源站 https://www.moonci.com）",
+        "iconUrl": "https://www.moonci.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.moonci.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.moonci.com/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://www.moonci.com/anime/{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "a[class*='hl-tabs-btn']",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "ul[class*='hl-plays-list']",
+            "selectEpisodesFromList": "a[href*='/play/']",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-35",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "樱花动漫",
+        "description": "樱花动漫（Kazumi-Plus-Rules 转换，源站 https://www.vdm5.com）",
+        "iconUrl": "https://www.vdm5.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.vdm5.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.vdm5.com/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].en",
+            "linkTemplate": "https://www.vdm5.com/vodetail_{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div.playlist h3",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div.playlist ul",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-xyz-36",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "樱花动漫-xyz",
+        "description": "樱花动漫-xyz（Kazumi-Plus-Rules 转换，源站 https://www.yinhuadm.xyz）",
+        "iconUrl": "https://www.yinhuadm.xyz/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.yinhuadm.xyz/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.yinhuadm.xyz/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://www.yinhuadm.xyz/v/{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div[class='module-tab-item tab-item'] > span",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class='module-play-list-content module-play-list-base']",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-37",
+      "factoryId": "json-api",
+      "version": 1,
+      "arguments": {
+        "name": "次元城",
+        "description": "次元城（Kazumi-Plus-Rules 转换，源站 https://www.cycani.org）",
+        "iconUrl": "https://www.cycani.org/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "baseUrl": "https://www.cycani.org",
+          "headers": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "search": {
+            "request": {
+              "url": "https://www.cycani.org/api/videos/search?q={keyword}&page=1&page_size=20",
+              "method": "GET",
+              "headers": "X-App-Name: cyc_web\nX-App-Version: cycweb\nX-Time-Zone: Asia/Shanghai\nAccept: application/json, text/plain, */*",
+              "body": ""
+            },
+            "pageSize": 20,
+            "selectItems": "$.data.list[*]",
+            "selectName": "$.title",
+            "selectId": "$.video_id",
+            "selectAliases": "",
+            "subjectUrlTemplate": "{id}"
+          },
+          "subject": {
+            "request": {
+              "url": "https://www.cycani.org/api/videos/{id}/sections?player_code=cychub&page=1&page_size=100",
+              "method": "GET",
+              "headers": "X-App-Name: cyc_web\nX-App-Version: cycweb\nX-Time-Zone: Asia/Shanghai\nAccept: application/json, text/plain, */*",
+              "body": ""
+            },
+            "channelFormatId": "no-channel",
+            "episodes": {
+              "selectEpisodes": "$.data.list[*]",
+              "selectName": "$.title",
+              "selectId": "$.id",
+              "selectSort": "",
+              "selectType": "",
+              "typeMapping": "",
+              "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)",
+              "nameTemplate": "{sort} {name}",
+              "episodeUrlTemplate": "https://www.cycani.org/api/v2/sections/{id}/play-url",
+              "selectVideoUrl": ""
+            }
+          },
+          "play": {
+            "request": {
+              "url": "https://www.cycani.org/api/v2/sections/{id}/play-url",
+              "method": "GET",
+              "headers": "X-App-Name: cyc_web\nX-App-Version: cycweb\nX-Time-Zone: Asia/Shanghai\nAccept: application/json, text/plain, */*",
+              "body": ""
+            },
+            "selectCandidates": "",
+            "selectCandidateChannel": "",
+            "selectVideoUrl": "$.data.url",
+            "fallbackToFirstCandidate": true,
+            "referer": "https://www.cycani.org/",
+            "videoHeaders": ""
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-39",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "海星动漫",
+        "description": "海星动漫（Kazumi-Plus-Rules 转换，源站 https://www.haixingdmx.com）",
+        "iconUrl": "https://www.haixingdmx.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.haixingdmx.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div.lpic li h2 > a",
+            "selectLinks": "div.lpic li h2 > a"
+          },
+          "searchUrl": "https://www.haixingdmx.com/s_all?ex=1&kw={keyword}",
+          "channelFormatId": "no-channel",
+          "selectorChannelFormatNoChannel": {
+            "selectEpisodes": "div.movurl a",
+            "selectEpisodeLinks": "",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-40",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "番茄动漫",
+        "description": "番茄动漫（Kazumi-Plus-Rules 转换，源站 https://www.fqdm.cc）",
+        "iconUrl": "https://www.fqdm.cc/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.fqdm.cc/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.fqdm.cc/index.php/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://www.fqdm.cc/index.php/vod/detail/id/{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": ".tab-item > span",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div.module-play-list",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-41",
+      "factoryId": "json-api",
+      "version": 1,
+      "arguments": {
+        "name": "稀饭动漫（新）",
+        "description": "稀饭动漫（新）（Kazumi-Plus-Rules 转换，源站 https://next.xifanacg.com）",
+        "iconUrl": "https://next.xifanacg.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "baseUrl": "https://next.xifanacg.com",
+          "headers": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "search": {
+            "request": {
+              "url": "https://api.xifanacg.com/rest/v1/rpc/search_animes",
+              "method": "POST",
+              "headers": "apikey: sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA\nAuthorization: Bearer sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA",
+              "body": "{\"search_term\":\"{keyword}\",\"page_number\":1,\"items_per_page\":24}"
+            },
+            "pageSize": 20,
+            "selectItems": "$[*]",
+            "selectName": "$.title",
+            "selectId": "$.id",
+            "selectAliases": "",
+            "subjectUrlTemplate": "{id}"
+          },
+          "subject": {
+            "request": {
+              "url": "https://api.xifanacg.com/rest/v1/rpc/get_anime_detail",
+              "method": "POST",
+              "headers": "apikey: sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA\nAuthorization: Bearer sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA",
+              "body": "{\"p_id\":\"{id}\"}"
+            },
+            "channelFormatId": "grouped",
+            "channelFormatGrouped": {
+              "selectChannels": "$.sources[*]",
+              "selectChannelName": "$.name"
+            },
+            "episodes": {
+              "selectEpisodes": "$.episodes[*]",
+              "selectName": "$.title",
+              "selectId": "$.id",
+              "selectSort": "$.episode_number",
+              "selectType": "",
+              "typeMapping": "",
+              "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)",
+              "nameTemplate": "{sort} {name}",
+              "episodeUrlTemplate": "https://next.xifanacg.com/anime/{subjectId}/play/{id}",
+              "selectVideoUrl": ""
+            }
+          },
+          "play": {
+            "request": {
+              "url": "https://api.xifanacg.com/functions/v1/issue-web-playback",
+              "method": "POST",
+              "headers": "apikey: sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA\nAuthorization: Bearer sb_publishable_OBIVAWACIX6lPXrO98_z24_HcsmalkA",
+              "body": "{\"action\":\"fallback\",\"episode_id\":\"{id}\",\"source_id\":\"{channel}\"}"
+            },
+            "selectCandidates": "",
+            "selectCandidateChannel": "",
+            "selectVideoUrl": "$.url",
+            "fallbackToFirstCandidate": true,
+            "referer": "https://next.xifanacg.com/",
+            "videoHeaders": ""
+          },
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-42",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "路漫漫",
+        "description": "路漫漫（Kazumi-Plus-Rules 转换，源站 https://www.lmm21.com）",
+        "iconUrl": "https://www.lmm21.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.lmm21.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "searchUrl": "https://www.lmm21.com/ajax/suggest?mid=1&wd={keyword}",
+          "subjectFormatId": "json-path-indexed",
+          "selectorSubjectFormatJsonPathIndexed": {
+            "selectNames": "$.list[*].name",
+            "selectLinks": "$.list[*].id",
+            "linkTemplate": "https://www.lmm21.com/index.php/vod/detail/id/{value}.html"
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "div[class*='module-tab-item'] > span",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "div[class*='module-player-list']",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-46",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "饭团动漫",
+        "description": "饭团动漫（Kazumi-Plus-Rules 转换，源站 https://acgfta.com）",
+        "iconUrl": "https://acgfta.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://acgfta.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "section a",
+            "selectLinks": "section a"
+          },
+          "searchUrl": "https://acgfta.com/anime/search?q={keyword}",
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": "li > button",
+            "matchChannelName": "(?s)^\\s*(?<ch>.+?)\\s*$",
+            "selectEpisodeLists": "[id^='line-']",
+            "selectEpisodesFromList": "a",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    },
+    {
+      "id": "kazumi-source-47",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "黑猫动漫",
+        "description": "黑猫动漫（Kazumi-Plus-Rules 转换，源站 https://www.bmddm.com）",
+        "iconUrl": "https://www.bmddm.com/favicon.ico",
+        "tier": 2,
+        "searchConfig": {
+          "rawBaseUrl": "",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "requestInterval": 2000,
+          "searchCacheTtl": 7200000,
+          "defaultResolution": "1080P",
+          "defaultSubtitleLanguage": "CHS",
+          "onlySupportsPlayers": [],
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "(?i)^https?://[^\\s]+\\.(m3u8|mp4)(\\?.*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://www.bmddm.com/"
+            }
+          },
+          "autoMatch": {
+            "enabled": true,
+            "searchUseOnlyFirstWord": true,
+            "searchRemoveSpecial": true,
+            "searchUseSubjectNamesCount": 1,
+            "preferShorterName": true,
+            "filterByEpisodeSort": true
+          },
+          "subjectFormatId": "indexed",
+          "selectorSubjectFormatIndexed": {
+            "selectNames": "div[class*='lpic'] li h2 > a",
+            "selectLinks": "div[class*='lpic'] li h2 > a"
+          },
+          "searchUrl": "https://www.bmddm.com/s_all?ex=1&kw={keyword}",
+          "channelFormatId": "no-channel",
+          "selectorChannelFormatNoChannel": {
+            "selectEpisodes": "div[class*='movurl'] > ul a",
+            "selectEpisodeLinks": "",
+            "matchEpisodeSortFromName": "第?\\s*(?<ep>\\d+(?:\\.\\d+)?)"
+          }
+        }
+      }
+    }
+  ]
+}
